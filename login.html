@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — TourismPro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Tourism<span>Pro</span></div>
+  </header>
+
+  <main class="section login-section">
+    <h1>Login</h1>
+    <form id="loginForm" onsubmit="handleLogin(event)" class="login-form">
+      <input id="userEmail" type="email" placeholder="Email" required />
+      <input id="userPass" type="password" placeholder="Password" required />
+      <div class="form-actions">
+        <button class="btn" type="submit">Login</button>
+      </div>
+    </form>
+    <div id="loginMsg" class="message"></div>
+
+    <p class="muted">Demo credentials: <strong>admin@demo.com / admin123</strong></p>
+  </main>
+
+  <footer class="site-footer">© 2025 TourismPro</footer>
+
+  <script>
+    function handleLogin(e){
+      e.preventDefault();
+      const email = document.getElementById('userEmail').value;
+      const pass = document.getElementById('userPass').value;
+
+      // simple client-side auth for demo (DO NOT USE in production)
+      if(email === 'admin@demo.com' && pass === 'admin123'){
+        sessionStorage.setItem('isAdmin', '1');
+        window.location.href = 'admin.html';
+      } else {
+        document.getElementById('loginMsg').textContent = 'Invalid credentials (demo only).';
+        setTimeout(()=>document.getElementById('loginMsg').textContent = '',3000);
+      }
+    }
+  </script>
+</body>
+</html>

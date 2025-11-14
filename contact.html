@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — TourismPro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Tourism<span>Pro</span></div>
+    <nav class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <h1>Contact Us</h1>
+    <p class="lead">Have questions? Send a message.</p>
+
+    <form id="contactForm" onsubmit="handleContact(event)" class="contact-form">
+      <input id="cname" placeholder="Your name" required />
+      <input id="cemail" type="email" placeholder="Your email" required />
+      <textarea id="cmsg" rows="5" placeholder="Message" required></textarea>
+      <div class="form-actions">
+        <button class="btn" type="submit">Send Message</button>
+      </div>
+    </form>
+    <div id="contactMsg" class="message"></div>
+  </main>
+
+  <footer class="site-footer">© 2025 TourismPro</footer>
+
+  <script>
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value;
+      document.getElementById('contactMsg').textContent = 'Thanks, ' + name + '. We will reply soon (demo).';
+      setTimeout(()=> document.getElementById('contactMsg').textContent = '', 5000);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

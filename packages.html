@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Packages — TourismPro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Tourism<span>Pro</span></div>
+    <div class="nav-right">
+      <input id="searchInputPackages" class="search" placeholder="Search packages..." />
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="packages.html">Packages</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="btn small">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h1>Packages</h1>
+      <p class="lead">Filter and search packages. Click “Book” to start booking.</p>
+
+      <div class="controls">
+        <label>Sort:
+          <select id="sortPackages">
+            <option value="popular">Most Popular</option>
+            <option value="price-asc">Price - Low to High</option>
+            <option value="price-desc">Price - High to Low</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="packagesGrid" class="grid packages-grid">
+        <!-- JS will inject package cards; fallback below -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2025 TourismPro</div>
+  </footer>
+
+  <script>
+    // Basic package dataset (can be extended)
+    const PACKAGES = [
+      { id: 'pkg-1', name: 'Paris Getaway', dest: 'Paris', days: 5, price: 899 },
+      { id: 'pkg-2', name: 'Maldives Escape', dest: 'Maldives', days: 4, price: 1299 },
+      { id: 'pkg-3', name: 'NYC Highlights', dest: 'New York', days: 3, price: 799 },
+      { id: 'pkg-4', name: 'European Tour', dest: 'Multiple', days: 10, price: 2399 }
+    ];
+
+    const grid = document.getElementById('packagesGrid');
+    function renderPackages(list) {
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" alt="${p.name}">
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <p>${p.dest} — ${p.days} days</p>
+            <div class="card-meta">From $${p.price}</div>
+            <div class="card-actions">
+              <button onclick="gotoPackage('${p.name}')">View</button>
+              <button onclick="prefillBooking('${p.name}')">Book</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderPackages(PACKAGES);
+
+    // Search / sort bindings
+    document.getElementById('searchInputPackages').addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      renderPackages(PACKAGES.filter(p => p.name.toLowerCase().includes(q) || p.dest.toLowerCase().includes(q)));
+    });
+
+    document.getElementById('sortPackages').addEventListener('change', e => {
+      const val = e.target.value;
+      const list = [...PACKAGES];
+      if (val === 'price-asc') list.sort((a,b)=>a.price-b.price);
+      if (val === 'price-desc') list.sort((a,b)=>b.price-a.price);
+      renderPackages(list);
+    });
+
+    // small helpers used across pages (global functions bound in script.js)
+    function prefillBooking(pkgName){
+      // navigate to index and prefill (store in sessionStorage)
+      sessionStorage.setItem('prefill', pkgName);
+      window.location.href = 'index.html#booking';
+    }
+
+    function gotoPackage(name){ alert('Open details for: ' + name); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourism Management — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Tourism<span>Pro</span></div>
+
+    <div class="nav-right">
+      <input id="searchInput" class="search" placeholder="Search packages or destinations..." />
+      <button id="darkToggle" class="icon-btn" title="Toggle dark mode">🌙</button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="packages.html">Packages</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="btn small">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Explore the world with curated experiences</h1>
+        <p class="lead">Handpicked packages, flexible bookings, and local expertise.</p>
+        <a class="btn" href="packages.html">Browse Packages</a>
+      </div>
+    </section>
+
+    <section class="section" id="top-dest">
+      <h2>Top Destinations</h2>
+      <div class="grid" id="destinations">
+        <!-- Cards injected in HTML for simplicity -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" alt="Paris" />
+          <div class="card-body">
+            <h3>Paris</h3>
+            <p>The city of love, art and culture — 5 days</p>
+            <div class="card-actions">
+              <button onclick="gotoPackage('Paris Getaway')">View</button>
+              <button onclick="quickBook('Paris')">Quick Book</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Maldives" />
+          <div class="card-body">
+            <h3>Maldives</h3>
+            <p>Tropical beaches & water villas — 4 days</p>
+            <div class="card-actions">
+              <button onclick="gotoPackage('Maldives Escape')">View</button>
+              <button onclick="quickBook('Maldives')">Quick Book</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090" alt="New York" />
+          <div class="card-body">
+            <h3>New York</h3>
+            <p>City lights & Broadway — 3 days</p>
+            <div class="card-actions">
+              <button onclick="gotoPackage('NYC Highlights')">View</button>
+              <button onclick="quickBook('New York')">Quick Book</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section booking-panel" id="booking">
+      <h2>Make a Booking</h2>
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <input id="name" type="text" placeholder="Full name" />
+          <input id="email" type="email" placeholder="Email address" />
+        </div>
+        <div class="form-row">
+          <select id="place">
+            <option value="">Select Destination / Package</option>
+            <option>Paris</option>
+            <option>Maldives</option>
+            <option>New York</option>
+          </select>
+          <input id="date" type="date" />
+        </div>
+        <div class="form-row">
+          <input id="guests" type="number" min="1" value="1" />
+          <select id="paymentMethod">
+            <option value="mock">Mock Payment</option>
+            <option value="cod">Pay at hotel</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Confirm Booking</button>
+          <button class="btn outline" type="button" onclick="showBookingHistory()">My Bookings</button>
+        </div>
+      </form>
+      <div id="message" class="message"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2025 TourismPro — Crafted with ❤️</div>
+    <div class="footer-links">
+      <a href="admin.html">Admin</a>
+      <a href="packages.html">Packages</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

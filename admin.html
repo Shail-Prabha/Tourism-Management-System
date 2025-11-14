@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — TourismPro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Tourism<span>Pro</span></div>
+    <nav class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="login.html" class="btn small">Logout</a>
+    </nav>
+  </header>
+
+  <main class="section admin-section">
+    <h1>Admin Dashboard</h1>
+    <p class="lead">Bookings stored in browser LocalStorage (demo).</p>
+
+    <div class="admin-actions">
+      <button class="btn" onclick="loadBookings()">Refresh</button>
+      <button class="btn outline" onclick="clearBookings()">Clear All Bookings</button>
+    </div>
+
+    <div id="bookingsList" class="bookings-list"></div>
+  </main>
+
+  <footer class="site-footer">© 2025 TourismPro</footer>
+
+  <script>
+    (function(){
+      // require admin (sessionStorage-based demo)
+      if(sessionStorage.getItem('isAdmin') !== '1'){
+        window.location.href = 'login.html';
+      }
+    })();
+
+    function loadBookings(){
+      const raw = localStorage.getItem('tpro_bookings');
+      const list = raw ? JSON.parse(raw) : [];
+      const container = document.getElementById('bookingsList');
+      if(list.length === 0){
+        container.innerHTML = '<div class="muted">No bookings yet.</div>';
+        return;
+      }
+      container.innerHTML = list.map((b, i) => `
+        <div class="booking-row">
+          <div><strong>${b.name}</strong> (${b.email})</div>
+          <div>${b.place} — ${b.date} — ${b.guests} pax</div>
+          <div><button class="btn small" onclick="deleteBooking(${i})">Delete</button></div>
+        </div>
+      `).join('');
+    }
+
+    function deleteBooking(index){
+      const raw = localStorage.getItem('tpro_bookings');
+      const list = raw ? JSON.parse(raw) : [];
+      list.splice(index,1);
+      localStorage.setItem('tpro_bookings', JSON.stringify(list));
+      loadBookings();
+    }
+
+    function clearBookings(){
+      if(!confirm('Clear all bookings?')) return;
+      localStorage.removeItem('tpro_bookings');
+      loadBookings();
+    }
+
+    // initial
+    loadBookings();
+  </script>
+</body>
+</html>
